@@ -1,0 +1,12 @@
+# Gercek gizli anahtarlar - ASLA GitHub'a yuklenmemeli
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Isletim sistemi
+.DS_Store
+Thumbs.db

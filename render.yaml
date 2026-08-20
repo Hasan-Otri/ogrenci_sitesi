@@ -1,0 +1,16 @@
+# Render.com "Blueprint" dosyası — isteğe bağlıdır. Render dashboard'dan
+# "New +" -> "Blueprint" ile bu repo'yu seçerseniz ayarları otomatik okur.
+# Manuel kurulum tercih ederseniz README.md'deki adımları izleyin, bu
+# dosyaya hiç gerek kalmaz.
+services:
+  - type: web
+    name: maarif-soru-bankasi
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false

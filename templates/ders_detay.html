@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ ders_bilgisi.tema }} — {{ ders_bilgisi.ders }} — Maarif Soru Bankası{% endblock %}
+{% block description %}{{ ders_bilgisi.ders }} {{ ders_bilgisi.sinif }}. Sınıf: {{ ders_bilgisi.tema }} konu anlatımı{% endblock %}
+{% block content %}
+<a class="geri-link" href="/dersler">← Ders Anlatımlarına Dön</a>
+
+<div class="detay-kart">
+  <div class="oge-etiketler">
+    <span>{{ ders_bilgisi.ders }}</span>
+    <span>{{ ders_bilgisi.sinif }}. Sınıf</span>
+  </div>
+  <h1>{{ ders_bilgisi.tema }}</h1>
+
+  {% for sahne in ogrenme_akisi %}
+  <div class="sahne-blok">
+    <div class="sahne-ust">
+      <span class="sahne-no">Sahne {{ sahne.sahne_no }}</span>
+      {% if sahne.sahne_turu %}<span class="sahne-turu">{{ sahne.sahne_turu }}</span>{% endif %}
+    </div>
+    <h2 class="sahne-baslik">{{ sahne.sahne_basligi }}</h2>
+    {% if sahne.gorsel_kodu %}
+      <div class="gorsel-alan">{{ sahne.gorsel_kodu|safe }}</div>
+    {% endif %}
+    <p class="sahne-metni">{{ sahne.anlatim_metni }}</p>
+    {% if sahne.interaktif_ipucu %}
+      <div class="ipucu-kutu">💡 {{ sahne.interaktif_ipucu }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  {% if final_soru %}
+  <div class="sahne-blok" style="border-bottom:none;">
+    <div class="sahne-ust"><span class="sahne-turu">Pekiştirici Soru</span></div>
+    {% if final_soru.senaryo %}<p class="senaryo-metni">{{ final_soru.senaryo }}</p>{% endif %}
+    {% if final_soru.gorsel_kodu %}<div class="gorsel-alan">{{ final_soru.gorsel_kodu|safe }}</div>{% endif %}
+    <p class="soru-koku">{{ final_soru.soru_koku }}</p>
+    <ul class="secenekler">
+      {% for harf, metin in final_secenekler %}
+        {% if metin %}
+          <li class="{% if harf == final_soru.dogru_cevap %}dogru{% endif %}">
+            <span class="harf">{{ harf }}</span><span>{{ metin }}</span>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    <details class="cevap-alani">
+      <summary>Cevabı ve çözümü göster</summary>
+      <p class="cozum-blok"><strong>Doğru cevap: {{ final_soru.dogru_cevap }}</strong><br>{{ final_soru.cozum_analizi }}</p>
+    </details>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

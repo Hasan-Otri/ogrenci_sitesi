@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Ders Anlatımları — Maarif Soru Bankası{% endblock %}
+{% block content %}
+<div class="baslik-blok">
+  <h1>Ders Anlatımları</h1>
+  <p>Animasyonlu, sahneli konu anlatımları — indirmeden okuyabilirsiniz.</p>
+</div>
+
+<form class="filtre-form" method="get" action="/dersler">
+  <input type="text" name="q" placeholder="Konu ara…" value="{{ q or '' }}">
+  <select name="ders">
+    <option value="">Tüm Dersler</option>
+    {% for d in dersler %}
+      <option value="{{ d }}" {% if d == secili_ders %}selected{% endif %}>{{ d }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Ara</button>
+</form>
+
+{% if dersler_listesi %}
+<div class="kart-izgara">
+  {% for d in dersler_listesi %}
+    <a class="oge-karti" href="/ders/{{ d.id }}">
+      <div class="oge-etiketler">
+        <span>{{ d.ders }}</span>
+        <span>{{ d.sinif }}. Sınıf</span>
+        <span class="altin">{{ d.sahne_sayisi }} sahne</span>
+      </div>
+      <p class="oge-baslik">{{ d.tema }}</p>
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="bos-durum">
+  <h2>Henüz ders anlatımı yayınlanmamış</h2>
+  <p>Daha sonra tekrar kontrol edin.</p>
+</div>
+{% endif %}
+{% endblock %}

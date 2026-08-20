@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ soru.soru_koku[:70] }} — Maarif Soru Bankası{% endblock %}
+{% block description %}{{ soru.ders }} {{ soru.sinif }}. Sınıf {{ soru.tema }} konusunda soru: {{ soru.soru_koku[:140] }}{% endblock %}
+{% block content %}
+<a class="geri-link" href="/">← Soru Bankasına Dön</a>
+
+<div class="detay-kart">
+  <div class="oge-etiketler">
+    <span>{{ soru.ders }}</span>
+    <span>{{ soru.sinif }}. Sınıf</span>
+    {% if soru.zorluk %}<span class="altin">{{ soru.zorluk }}</span>{% endif %}
+    <span>{{ soru.tema }}</span>
+  </div>
+
+  {% if soru.senaryo %}<p class="senaryo-metni">{{ soru.senaryo }}</p>{% endif %}
+
+  {% if soru.gorsel_tipi == 'SVG' and soru.gorsel_kodu %}
+    <div class="gorsel-alan">{{ soru.gorsel_kodu|safe }}</div>
+  {% endif %}
+
+  <p class="soru-koku">{{ soru.soru_koku }}</p>
+
+  <ul class="secenekler">
+    {% for harf, metin in secenekler %}
+      {% if metin %}
+        <li class="{% if harf == soru.dogru_cevap %}dogru{% endif %}">
+          <span class="harf">{{ harf }}</span><span>{{ metin }}</span>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+
+  <details class="cevap-alani">
+    <summary>Cevabı ve çözümü göster</summary>
+    <p class="cozum-blok"><strong>Doğru cevap: {{ soru.dogru_cevap }}</strong><br>{{ soru.cozum_analizi }}</p>
+    <div class="rozet-satiri">
+      {% if soru.olculen_beceri %}<span class="rozet">🎯 {{ soru.olculen_beceri }}</span>{% endif %}
+      {% if soru.icsellestirilen_deger %}<span class="rozet">💛 {{ soru.icsellestirilen_deger }}</span>{% endif %}
+    </div>
+  </details>
+</div>
+{% endblock %}
